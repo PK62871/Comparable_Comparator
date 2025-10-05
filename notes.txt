@@ -1,0 +1,70 @@
+Java Sorting: Comparable vs Comparator
+1. Comparable
+
+Purpose: Defines the natural ordering of objects in a class.
+Interface: java.lang.Comparable<T>
+Method to implement: int compareTo(T o)
+Single Sorting Logic: Only one natural order can be defined per class.
+
+Usage:----------------------
+
+Implemented inside the class whose objects need sorting.
+Used by Collections.sort() or Arrays.sort() directly.
+Return Values of compareTo:
+Negative: Current object is smaller than the argument → comes before.
+Zero: Objects are equal → order remains the same.
+Positive: Current object is greater than the argument → comes after.
+Comparison Types: Can compare by primitive fields (using Integer.compare, Double.compare) or objects (using compareTo method of objects like String).
+
+Limitations:-----------------------
+
+Cannot define multiple sorting strategies simultaneously.
+Tightly couples sorting logic with the class.
+
+2. Comparator:----------------------
+
+Purpose: Defines an external sorting logic. Multiple sorting strategies can be applied without modifying the class.
+Interface: java.util.Comparator<T>
+Method to implement: int compare(T o1, T o2)
+Multiple Sorting Logic:
+Can define different comparators for different fields (id, name, city, etc.).
+Supports multi-level sorting (e.g., sort by name, then id).
+
+Usage:-------------------------
+
+Implemented outside the class or as static inner classes / static fields.
+Passed as an argument to Collections.sort() or Arrays.sort().
+Return Values of compare:
+Negative: First argument is smaller → comes before.
+Zero: Both arguments are equal → order remains same.
+Positive: First argument is greater → comes after.
+
+Advantages:-----------------------------
+
+Flexible, allows runtime choice of sorting strategy.
+Keeps class clean; sorting logic separated from data class.
+Can sort in ascending, descending, or custom order without touching the class.
+
+3. Key Differences: Comparable vs Comparator
+
+Feature	Comparable	Comparator :--------------------
+
+Location	Inside the class	Outside the class (or static inner)
+Number of Sort Orders	One natural order per class	Multiple different orders possible
+Interface Method	compareTo(T o)	compare(T o1, T o2)
+Argument	One object (the object to compare)	Two objects (to compare)
+Modification Needed	Class must implement Comparable	Class doesn’t need to change
+Flexibility	Low (fixed order)	High (different and multi-level orders)
+Typical Use Case	Default or natural sorting	Custom sorting, multiple criteria
+4. When to Use Which
+
+Use Comparable:--------------------
+
+When class has natural ordering (e.g., integers, strings, dates).
+Only one sorting logic is required.
+
+Use Comparator:------------------------------
+
+When you need multiple ways to sort.
+When sorting logic should be external to the class.
+For multi-level sorting or dynamic sorting at runtime.
